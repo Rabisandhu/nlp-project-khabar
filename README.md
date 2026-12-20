@@ -77,6 +77,18 @@ from vectorize import vectorize          # src/vectorize.py
 v = vectorize("raw Urdu article ...", method="tfidf")   # bow | tfidf | cbow | skipgram | fasttext
 ```
 
+## How to run (Phase 3 – ANN, RNN, LSTM)
+Needs `data/processed/cleaned.csv` (Phase 1) and the models from Phase 2. Framework: PyTorch (CPU is enough).
+```bash
+pip install -r requirements.txt
+python src/split.py              # shows the train / validation / test sizes
+```
+Shared code, so all three models are compared fairly:
+- `src/split.py` – stratified 70/15/15 split, seed 42, exact duplicates removed
+- `src/sequences.py` – words -> ids, padding, Phase 2 embedding matrix (RNN and LSTM)
+- `src/train_utils.py` – one training loop with early stopping on validation loss
+- `src/evaluate.py` – accuracy, macro F1, confusion matrix, loss curves
+
 ## Setup
 
 ```bash
