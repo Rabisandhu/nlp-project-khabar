@@ -82,6 +82,7 @@ Needs `data/processed/cleaned.csv` (Phase 1) and the models from Phase 2. Framew
 ```bash
 pip install -r requirements.txt
 python src/split.py              # shows the train / validation / test sizes
+python src/lstm.py --freeze --test   # LSTM -> models/lstm.pt, reports/phase3/lstm.json, figures/ (then notebooks/09_lstm.ipynb)
 ```
 Shared code, so all three models are compared fairly:
 - `src/split.py` – stratified 70/15/15 split, seed 42, exact duplicates removed
@@ -99,4 +100,4 @@ pip install -r requirements.txt
 
 ## AI assistance
 
-Parts of the code and documentation were drafted with help from Claude (Anthropic) and reviewed/understood by the team.
+Parts of the code and documentation were drafted with help from Claude (Anthropic) and reviewed/understood by the team. In Phase 3 this includes the shared code (split, sequences, training loop, evaluation) and the LSTM script and notebook.
