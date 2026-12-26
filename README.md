@@ -83,6 +83,12 @@ Needs `data/processed/cleaned.csv` (Phase 1) and the models from Phase 2. Framew
 pip install -r requirements.txt
 python src/split.py              # shows the train / validation / test sizes
 ```
+ANN (`src/ann.py`, results in `notebooks/07_ann.ipynb`; code and notebook written mainly with Claude):
+```bash
+python src/ann.py --input tfidf --test      # 20,000 TF-IDF weights
+python src/ann.py --input skipgram --test   # average of the Skip-gram vectors
+```
+
 Shared code, so all three models are compared fairly:
 - `src/split.py` – stratified 70/15/15 split, seed 42, exact duplicates removed
 - `src/sequences.py` – words -> ids, padding, Phase 2 embedding matrix (RNN and LSTM)
