@@ -96,7 +96,7 @@ Shared code, so all three models are compared fairly:
 - `src/train_utils.py` – one training loop with early stopping on validation loss
 - `src/evaluate.py` – accuracy, macro F1, confusion matrix, loss curves
 
-RNN (`src/rnn.py`, results in `notebooks/08_rnn.ipynb`; drafted with help from Claude):
+RNN (`src/rnn.py`, results in `notebooks/08_rnn.ipynb`; code and notebook written mainly with Claude):
 ```bash
 python src/rnn.py --pool last --freeze --test   # last hidden state
 python src/rnn.py --pool mean --test            # average of all hidden states
