@@ -1,0 +1,87 @@
+{
+  "model": "rnn_last",
+  "n_test": 5999,
+  "accuracy": 0.9083180530088348,
+  "macro_f1": 0.9088368385404304,
+  "f1_per_class": {
+    "Business & Economics": 0.8961593172119487,
+    "Entertainment": 0.9306204136090727,
+    "Science & Technology": 0.8584015103838892,
+    "Sports": 0.9501661129568106
+  },
+  "confusion_matrix": [
+    [
+      1260,
+      10,
+      204,
+      26
+    ],
+    [
+      7,
+      1395,
+      79,
+      18
+    ],
+    [
+      37,
+      63,
+      1364,
+      36
+    ],
+    [
+      8,
+      31,
+      31,
+      1430
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5787539148083667,
+      "val_loss": 0.5251112445349214,
+      "val_accuracy": 0.8226075358452818,
+      "seconds": 59.34492111206055
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.436250870044251,
+      "val_loss": 0.44070005655368194,
+      "val_accuracy": 0.8631210403467823,
+      "seconds": 54.389946699142456
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3996239579162584,
+      "val_loss": 0.3459341091169998,
+      "val_accuracy": 0.9068022674224742,
+      "seconds": 60.978336572647095
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.42162253553099016,
+      "val_loss": 0.49870602008937875,
+      "val_accuracy": 0.8421140380126709,
+      "seconds": 72.3924777507782
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.39681601499224955,
+      "val_loss": 0.4183701963256144,
+      "val_accuracy": 0.8732910970323441,
+      "seconds": 71.90872430801392
+    }
+  ],
+  "settings": {
+    "sample": null,
+    "pool": "last",
+    "freeze": true,
+    "hidden": 128,
+    "epochs": 15,
+    "lr": 0.001,
+    "test": true,
+    "max_len": 250,
+    "trainable_parameters": 29956,
+    "seed": 42
+  }
+}
