@@ -19,6 +19,7 @@ Settings sirf VALIDATION par chunte hain. --test sirf aakhri model ke liye.
 """
 import argparse
 
+import joblib
 import numpy as np
 import torch
 from torch import nn
@@ -71,7 +72,7 @@ def main():
 
     set_seed(SEED)
     parts = train, val, test = load_splits(args.sample)
-    (X_train, X_val, X_test), _ = make_features(parts, args.input, args.features)
+    (X_train, X_val, X_test), vectorizer = make_features(parts, args.input, args.features)
     model = ANNClassifier(X_train.shape[1], hidden=args.hidden)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"train={X_train.shape} val={X_val.shape} test={X_test.shape}  trainable parameters={n_params:,}")
@@ -87,6 +88,8 @@ def main():
         name = f"ann_{args.input}" + (f"_sample{args.sample}" if args.sample else "")
         evaluate(name, y_true, y_pred, history, {"settings": settings})
         torch.save(model.state_dict(), ROOT / "models" / f"{name}.pt")
+        if vectorizer is not None:                   # Phase 4 ka predict.py isay load karta hai
+            joblib.dump(vectorizer, ROOT / "models" / f"{name}_vectorizer.joblib")
 
 
 if __name__ == "__main__":
