@@ -27,7 +27,8 @@ from train_utils import fit, predict, set_seed
 class LSTMClassifier(nn.Module):
     def __init__(self, embeddings, hidden=128, dropout=0.3, freeze=False):
         super().__init__()
-        self.embedding = nn.Embedding.from_pretrained(embeddings, freeze=freeze, padding_idx=PAD)
+        # clone: har model ki apni copy, warna do models aik hi table badal dete hain
+        self.embedding = nn.Embedding.from_pretrained(embeddings.clone(), freeze=freeze, padding_idx=PAD)
         self.lstm = nn.LSTM(embeddings.shape[1], hidden, batch_first=True)
         self.dropout = nn.Dropout(dropout)
         self.out = nn.Linear(hidden, len(LABELS))
